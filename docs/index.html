@@ -404,10 +404,10 @@ const ROADMAP = [
     items: ['Meetings als Markdown-Dateien – auch in Obsidian, einem Editor oder mit Claude lesbar und bearbeitbar', 'Oder verschlüsselt mit Passwort, auf Wunsch im macOS-Schlüsselbund gemerkt', 'Änderungen von aussen erscheinen sofort, Konflikte werden erkannt', 'Meetings archivieren und zurückholen'] },
   { v: '1.4.x', type: 'patch', status: 'next', title: 'Bugfixes aus dem Alltagstest',
     items: ['Anmeldung bei SharePoint im internen Browser absichern', 'Speichern-Dialoge für Markdown, PDF und .tocbee prüfen', 'Mini-Timer über Apps im Vollbild (z. B. Teams)'] },
-  { v: '1.5.0', type: 'minor', status: 'planned', title: 'Protokoll für Kunden',
-    items: ['Protokoll-PDF anpassbar: welche Teile erscheinen', 'Eigenes Logo und Kopfzeile', 'Direkt an Kunden versendbar, ohne Nacharbeit'] },
-  { v: '1.6.0', type: 'minor', status: 'planned', title: 'Geführte Tour',
-    items: ['Tour durch TocBee beim ersten Start', 'Jederzeit über die Hilfe erneut starten'] },
+  { v: '1.5.0', type: 'minor', status: 'released', title: 'Protokoll für Kunden',
+    items: ['Protokoll-Vorlagen: festlegen, welche Teile erscheinen («Intern», «Kunde» oder eigene)', 'Eigenes Logo, Kopf- und Fusszeile, Seitenzahlen', 'Interne Notizen, die nicht ins Kunden-Protokoll gelangen', 'Vorschau des PDFs vor dem Versand'] },
+  { v: '1.6.0', type: 'minor', status: 'next', title: 'Geführte Tour',
+    items: ['Tour durch TocBee am Demo-Meeting beim ersten Start', 'Hebt die echten Bedienelemente hervor', 'Jederzeit über die Hilfe erneut starten'] },
   { v: '1.7.0', type: 'minor', status: 'planned', title: 'Aufgabenübersicht',
     items: ['Alle offenen Aufgaben aus allen Protokollen auf einen Blick', 'Filtern nach Person und Fälligkeit', 'Aufgaben direkt abhaken'] },
   { v: '1.8.0', type: 'minor', status: 'planned', title: 'Vorlagen',
@@ -424,6 +424,12 @@ const ROADMAP = [
     items: ['Meetings aus dem Outlook-Kalender übernehmen', 'Anbindung an Tocco und Jira', 'Protokoll als Word-Datei exportieren'] }
 ]
 const CHANGELOG = [
+  { v: '1.5.0', type: 'minor', date: '03.12.2026', items: [
+    'Protokoll-Vorlagen: festlegen, was im Protokoll steht – mitgeliefert «Intern» und «Kunde», eigene Vorlagen in den Einstellungen',
+    'Eigenes Logo, Kopfzeile, Fusszeile und Seitenzahlen im PDF',
+    'Interne Notizen pro Traktandum und allgemein, die nicht im Kunden-Protokoll erscheinen',
+    'Vorschau des PDFs mit der gewählten Vorlage; Teile für einen einzelnen Export ein- und ausschalten'
+  ] },
   { v: '1.4.0', type: 'minor', date: '26.11.2026', items: [
     'Ablage wählbar: lesbar als Markdown-Datei pro Meeting (sprechende Ordner, auch in Obsidian, einem Editor oder mit Claude bearbeitbar) oder verschlüsselt mit Passwort (AES-256, optional im macOS-Schlüsselbund)',
     'Änderungen ausserhalb von TocBee erscheinen sofort; bei gleichzeitigen Änderungen fragt TocBee nach; unlesbare Dateien werden gemeldet und nie überschrieben',
