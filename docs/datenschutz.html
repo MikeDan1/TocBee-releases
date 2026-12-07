@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz – TocBee</title>
+<style>
+/* Layout: eine Seite, ruhige Spalte (max. 1080px), Abschnitte Anleitung → Versionen → Roadmap → Änderungen.
+   Farben und Tiefe übernommen aus dem App-Designsystem «Honey». */
+:root {
+  --bg: #fbf6ea;
+  --surface: #ffffff;
+  --surface-2: #fbf4e4;
+  --line: #efe3c8;
+  --fg: #211a10;
+  --fg-2: #6f624c;
+  --fg-3: #a5977b;
+  --honey: #f5a300;
+  --honey-deep: #b86a00;
+  --honey-soft: #fff3cf;
+  --btn-a: #fff1c2;
+  --btn-b: #ffe08a;
+  --btn-line: #f3d47a;
+  --major: #b8452e;
+  --major-soft: #fde7e0;
+  --minor: #2f6fb3;
+  --minor-soft: #e3eefb;
+  --patch: #3d8a4e;
+  --patch-soft: #e5f3e3;
+  --idea: #7b6a52;
+  --idea-soft: #f1ebe0;
+  --shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 2px 4px rgba(90,55,0,.05), 0 14px 30px -12px rgba(130,75,0,.18);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14110c; --surface: #1e1912; --surface-2: #251f16; --line: #352c1f;
+    --fg: #f8f0dd; --fg-2: #bdae8f; --fg-3: #85785d;
+    --honey: #ffb800; --honey-deep: #ffc94a; --honey-soft: rgba(255,184,0,.12);
+    --btn-a: #f2d27a; --btn-b: #e3b648; --btn-line: #c99a2e;
+    --major: #ff9a80; --major-soft: rgba(212,68,46,.2);
+    --minor: #8fbaf0; --minor-soft: rgba(47,111,179,.22);
+    --patch: #8fd49a; --patch-soft: rgba(61,138,78,.22);
+    --idea: #cdbb9d; --idea-soft: rgba(205,187,157,.14);
+    --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 14px 30px -12px rgba(0,0,0,.7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14110c; --surface: #1e1912; --surface-2: #251f16; --line: #352c1f;
+  --fg: #f8f0dd; --fg-2: #bdae8f; --fg-3: #85785d;
+  --honey: #ffb800; --honey-deep: #ffc94a; --honey-soft: rgba(255,184,0,.12);
+  --btn-a: #f2d27a; --btn-b: #e3b648; --btn-line: #c99a2e;
+  --major: #ff9a80; --major-soft: rgba(212,68,46,.2);
+  --minor: #8fbaf0; --minor-soft: rgba(47,111,179,.22);
+  --patch: #8fd49a; --patch-soft: rgba(61,138,78,.22);
+  --idea: #cdbb9d; --idea-soft: rgba(205,187,157,.14);
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 14px 30px -12px rgba(0,0,0,.7);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font: 16px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66 0 50V18L28 2l28 16v32L28 66zm0 32V66m0-64V-30' fill='none' stroke='%23d98200' stroke-opacity='0.06' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(26px, 4vw, 34px); }
+h3 { font-size: 18px; }
+p { margin: 0; }
+a { color: var(--honey-deep); }
+:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; border-radius: 6px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+.lead { color: var(--fg-2); font-size: 18px; max-width: 62ch; }
+kbd { font: 600 13px var(--font); padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 0 var(--line); white-space: nowrap; }
+
+
+main { padding-block: 40px 64px; }
+article { max-width: 780px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: clamp(20px, 4vw, 44px); }
+article h1 { font-size: clamp(28px, 5vw, 40px); margin-bottom: 8px; }
+article h2 { font-size: 22px; margin: 32px 0 10px; }
+article p, article ul, article ol { margin: 0 0 12px; }
+article ul, article ol { padding-left: 22px; }
+article li { margin: 4px 0; }
+article code { font: 14px var(--mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+article a { overflow-wrap: anywhere; }
+.table { overflow-x: auto; margin: 0 0 12px; }
+article table { border-collapse: collapse; width: 100%; font-size: 15px; }
+article th, article td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+article th { color: var(--fg-2); font-weight: 650; }
+.back { display: inline-block; margin-bottom: 18px; font-weight: 600; text-decoration: none; }
+footer { padding-block: 24px 48px; color: var(--fg-3); font-size: 14px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <a class="back" href="./">← Zurück zu TocBee</a>
+    <article>
+<h1>Datenschutzhinweis TocBee</h1>
+<p>Stand: Dezember 2026, gilt für TocBee ab Version 1.6.2 und die Website von TocBee.</p>
+<h2>Kurz gesagt</h2>
+<ul>
+<li>TocBee speichert deine Meetings <strong>nur auf deinem Gerät</strong> bzw. in dem Ordner, den du wählst.</li>
+<li>Der Herausgeber erhält <strong>keine</strong> Meeting-Inhalte, Namen oder Dateien.</li>
+<li>TocBee enthält <strong>keine KI, keine Telemetrie, keine Absturzberichte und keine Werbung</strong>.</li>
+<li>Online geht TocBee nur für die <strong>Update-Prüfung</strong> bei GitHub und für Seiten, die du im <strong>internen Browser</strong> öffnest.</li>
+</ul>
+<h2>1. Herausgeber und Kontakt</h2>
+<p>Fjellq.ch<br>
+c/o Mike Danthine<br>
+Alte Seefeldstrasse 74<br>
+8616 Riedikon<br>
+Schweiz<br>
+<a href="mailto:hej@fjellq.ch">hej@fjellq.ch</a></p>
+<p>Fragen zum Datenschutz und Anfragen zu deinen Rechten richtest du an diese Adresse.</p>
+<h2>2. Wer ist für deine Meeting-Daten verantwortlich?</h2>
+<p>TocBee ist ein lokales Werkzeug. Was du darin erfasst, bleibt bei dir. Der Herausgeber hat darauf keinen Zugriff. Verantwortlich für diese Daten bist du. Nutzt du TocBee beruflich, ist es dein Arbeitgeber. Halte dich an die Regeln deines Arbeitgebers, zum Beispiel zu Ablageorten, Cloud-Diensten, KI-Diensten und zur Weitergabe von Kundendaten.</p>
+<p>Der Herausgeber ist nur für die Update-Prüfung, die Website und den Feedback-Kanal verantwortlich (Abschnitte 5 bis 7).</p>
+<h2>3. Welche Daten TocBee bearbeitet</h2>
+<p>Daten, die du selbst eingibst:</p>
+<ul>
+<li>Meetings: Titel, Datum, Ort, Traktanden, Beschreibungen</li>
+<li>Teilnehmende: Name (TocBee fragt keine E-Mail-Adressen ab; stehen welche in einer von aussen bearbeiteten Meeting-Datei, bleiben sie dort erhalten). Beim Anlegen aus einer Kalender-Einladung (.ics) übernimmt TocBee nur die Namen, die du einzeln auswählst, keine Adressen. Die Einladung wird lokal gelesen, ohne Anmeldung beim Kalender.</li>
+<li>Notizen, interne Notizen, Beschlüsse, Aufgaben mit Verantwortlichen</li>
+<li>Unterlagen (als Kopie oder als Verweis auf eine Datei) und Links</li>
+<li>Protokoll-Vorlagen mit Kopf- und Fusszeile und Logo</li>
+</ul>
+<h2>4. Wo die Daten liegen</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Was</th>
+<th>Wo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meetings und kopierte Unterlagen</td>
+<td>im Datenordner, den du gewählt hast, lesbar (Markdown) oder verschlüsselt</td>
+</tr>
+<tr>
+<td>Einstellungen, Protokoll-Vorlagen und Logos</td>
+<td><code>~/Library/Application Support/TocBee</code></td>
+</tr>
+<tr>
+<td>Anmeldungen und Zwischenspeicher des internen Browsers</td>
+<td><code>~/Library/Application Support/TocBee</code></td>
+</tr>
+<tr>
+<td>Schlüssel für die verschlüsselte Ablage, wenn du «merken» wählst</td>
+<td>verschlüsselt in <code>~/Library/Application Support/TocBee</code>, geschützt durch den macOS-Schlüsselbund (das Passwort selbst wird nie gespeichert)</td>
+</tr>
+<tr>
+<td>PDF beim Export, geöffnete Unterlagen aus der verschlüsselten Ablage</td>
+<td>kurzzeitig im temporären Ordner von macOS; TocBee räumt ihn beim Sperren, Beenden und Starten auf</td>
+</tr>
+<tr>
+<td>Exporte (PDF, Markdown, <code>.tocbee</code>)</td>
+<td>dort, wo du sie speicherst</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Verschlüsselte Ablage:</strong> Geschützt sind die Inhalte der Meetings und Unterlagen sowie deren Dateinamen. Nicht geschützt sind die Anzahl, Grösse und Änderungszeit der Dateien, die Protokoll-Vorlagen, die Daten des internen Browsers und alle Exporte. Wenn du den Schlüssel im Schlüsselbund speicherst, öffnet sich der Ordner auf diesem Mac ohne Passwort. Die Verschlüsselung schützt dann vor allem Kopien des Ordners, zum Beispiel in der Cloud oder in Sicherungen.</p>
+<p><strong>Cloud-Ordner:</strong> Liegt dein Datenordner in iCloud, OneDrive, SharePoint oder einem anderen synchronisierten Ordner, speichert auch der jeweilige Anbieter die Daten. Das gilt auch für «Dokumente», wenn dieser Ordner synchronisiert wird. Erkennt TocBee einen solchen Ordner, zeigt es einen Hinweis. Kläre das mit deinem Arbeitgeber und nutze für Kundendaten die verschlüsselte Ablage.</p>
+<h2>5. Update-Prüfung</h2>
+<p>Etwa 8 Sekunden nach dem Start und danach täglich fragt TocBee bei GitHub nach, ob es eine neue Version gibt. Wenn du ein Update installierst, lädt TocBee es ebenfalls von GitHub herunter.</p>
+<ul>
+<li><strong>Was übertragen wird:</strong> technisch nötige Angaben wie IP-Adresse, Zeitpunkt, TocBee-Version und Angaben zum Betriebssystem (User-Agent). Es werden keine Meeting-Inhalte, keine Namen und keine Kennung übertragen.</li>
+<li><strong>Empfänger:</strong> GitHub, Inc. (Microsoft), USA. GitHub bearbeitet diese Angaben nach seiner eigenen Datenschutzerklärung: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement</a></li>
+<li><strong>Zweck:</strong> dich über neue Versionen und Sicherheitsupdates informieren.</li>
+<li><strong>Rechtsgrundlage (für Nutzende in der EU):</strong> berechtigtes Interesse an sicherer und aktueller Software (Art. 6 Abs. 1 lit. f DSGVO).</li>
+<li>Die automatische Prüfung schaltest du unter <strong>Einstellungen → Über TocBee → Automatisch nach Updates suchen</strong> ab. Danach fragt TocBee GitHub nur noch, wenn du <strong>Nach Updates suchen …</strong> wählst.</li>
+</ul>
+<h2>6. Interner Browser</h2>
+<p>Im internen Browser öffnest du Seiten wie Jira oder SharePoint. Dabei gelten die Datenschutzbestimmungen der jeweiligen Website. Anmeldungen (Cookies) und Zwischenspeicher bleiben auf deinem Mac gespeichert, damit du angemeldet bleibst (siehe Abschnitt 4). Kamera, Mikrofon und Standort gibt TocBee dem internen Browser nicht frei. Unter <strong>Einstellungen → Interner Browser → Browser-Anmeldungen löschen</strong> entfernst du Anmeldungen, Cookies und Zwischenspeicher. Downloads aus dem internen Browser markiert TocBee wie Safari, damit macOS sie prüft.</p>
+<h2>7. Feedback und Website</h2>
+<ul>
+<li><strong>Fehler melden oder Wunsch äussern</strong> führt zu GitHub. Dafür brauchst du ein GitHub-Konto, und deine Meldung ist <strong>öffentlich sichtbar</strong>, zusammen mit deinem Benutzernamen. Schreibe deshalb keine Kundendaten hinein und lade keine Bildschirmfotos mit Kundendaten hoch.</li>
+<li><strong>Website:</strong> Sie wird über GitHub Pages ausgeliefert. GitHub speichert dabei technische Zugriffsdaten wie die IP-Adresse. Die Website setzt keine Cookies und nutzt kein Tracking.</li>
+</ul>
+<h2>8. Exporte und Weitergabe</h2>
+<p>Exporte sind <strong>nicht verschlüsselt</strong>, auch wenn deine Ablage verschlüsselt ist.</p>
+<ul>
+<li>Prüfe vor dem Versand an Kundinnen und Kunden die gewählte Protokoll-Vorlage. Das Schloss-Symbol zeigt an, dass interne Notizen enthalten sind.</li>
+<li>Ein <code>.tocbee</code>-Archiv enthält das ganze Meeting. Ob interne Notizen mitkommen, fragt TocBee vor dem Export; Verweise auf Dateien kommen nicht mit. Gib es nur intern weiter.</li>
+<li>Ein kopierter E-Mail-Text bleibt in der Zwischenablage, bis du etwas anderes kopierst.</li>
+</ul>
+<p><strong>Bildschirmteilen:</strong> Die Meeting-Ansicht zeigt auch Vorbereitung und interne Notizen. Schalte vor dem Teilen die Kundenansicht ein (⇧⌘K). Sie blendet diese Inhalte im Timer und im Protokoll aus. Den Mini-Timer blendet TocBee ab Werk beim Bildschirmteilen aus (Einstellungen → Bildschirm teilen). Ob das wirkt, hängt vom Programm ab. Prüfe es deshalb einmal in deinem Teams oder Zoom.</p>
+<p><strong>KI-Dienste:</strong> Die Meeting-Dateien der lesbaren Ablage kannst du mit anderen Programmen bearbeiten, auch mit KI-Diensten. TocBee selbst gibt nichts an solche Dienste weiter. Wenn du es tust, gelten die Regeln deines Arbeitgebers. Hinweise dazu: <strong>Hilfe → TocBee mit Claude</strong>.</p>
+<h2>9. Löschen und Deinstallieren</h2>
+<ul>
+<li>Gelöschte Meetings landen im <strong>Papierkorb</strong> und sind dort weiter lesbar. Leere den Papierkorb, um sie endgültig zu entfernen. Im <strong>Archiv</strong> löschst du mehrere alte Meetings auf einmal.</li>
+<li>Nach dem Wechsel des Datenordners mit «Mitnehmen» bietet TocBee an, die alten Meeting-Ordner in den Papierkorb zu legen.</li>
+<li>Sicherungen, Exporte, Time-Machine-Backups und Versionen in Cloud-Diensten entfernst du separat.</li>
+<li><strong>TocBee vollständig entfernen:</strong>
+<ol>
+<li><code>TocBee.app</code> aus dem Ordner «Programme» in den Papierkorb legen.</li>
+<li>Den Ordner <code>~/Library/Application Support/TocBee</code> löschen (und, falls vorhanden, <code>~/Library/Application Support/beelio</code> aus frühen Versionen).</li>
+<li>In der Schlüsselbundverwaltung nach «TocBee» suchen und die Einträge löschen.</li>
+<li>Den Datenordner löschen, wenn du die Meetings nicht mehr brauchst.</li>
+<li>Den Papierkorb leeren.</li>
+</ol>
+</li>
+</ul>
+<h2>10. Deine Rechte</h2>
+<p>Der Herausgeber hat keine Meeting-Daten von dir und kann dazu deshalb keine Auskunft geben. Für Daten in deinem TocBee bist du selbst bzw. dein Arbeitgeber zuständig.</p>
+<p>Für Daten im Zusammenhang mit Website, Feedback oder Kontakt hast du nach dem Schweizer Datenschutzgesetz (DSG) und, wenn sie für dich gilt, nach der DSGVO das Recht auf Auskunft, Berichtigung und Löschung sowie auf Widerspruch. Melde dich dazu bei <a href="mailto:hej@fjellq.ch">hej@fjellq.ch</a>. Du kannst dich ausserdem bei einer Aufsichtsbehörde beschweren, in der Schweiz beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB).</p>
+<h2>11. Änderungen</h2>
+<p>Ändert sich, wie TocBee mit Daten umgeht, passen wir diesen Hinweis an. Die aktuelle Fassung steht auf der Website und in der Hilfe von TocBee.</p>
+
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">TocBee · Herausgeber: Mike Danthine (<a href="https://fjellq.ch">Fjellq.ch</a>) · <a href="./">Zur Startseite</a></div>
+</footer>
+</body>
+</html>

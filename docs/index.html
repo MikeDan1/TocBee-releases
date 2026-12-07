@@ -219,7 +219,7 @@ footer { padding-block: 32px 48px; color: var(--fg-3); font-size: 14px; border-t
       <div>
         <div class="eyebrow">Desktop-App für macOS</div>
         <h1>Meetings vorbereiten, im <em>Takt</em> führen, sauber protokollieren.</h1>
-        <p class="lead">TocBee bündelt Traktanden, Links und Dokumente pro Meeting, zeigt im Meeting die Restzeit jedes Traktandums und nimmt Notizen, Beschlüsse und Aufgaben direkt auf. Alles bleibt lokal auf deinem Mac und funktioniert offline.</p>
+        <p class="lead">TocBee bündelt Traktanden, Links und Dokumente pro Meeting, zeigt im Meeting die Restzeit jedes Traktandums und nimmt Notizen, Beschlüsse und Aufgaben direkt auf. Deine Meetings bleiben lokal auf deinem Mac, und TocBee funktioniert offline. Online geht nur die Update-Prüfung bei GitHub und, was du im internen Browser öffnest.</p>
         <div class="badges">
           <a class="pill version" id="current-version" href="https://github.com/MikeDan1/TocBee-releases/releases/latest/download/TocBee.dmg" style="text-decoration:none">Version 1.2.0 herunterladen</a>
           <span class="pill">Offline</span>
@@ -385,7 +385,7 @@ footer { padding-block: 32px 48px; color: var(--fg-3); font-size: 14px; border-t
 </main>
 
 <footer>
-  <div class="wrap">TocBee · internes Werkzeug für Meeting-Vorbereitung, Timer und Protokoll · <a href="https://github.com/MikeDan1/TocBee-releases/issues/new/choose">Fehler melden oder Wunsch äussern</a> (öffentlich sichtbar, bitte ohne Kundendaten) · <a href="https://github.com/MikeDan1/TocBee-releases/milestones">Geplante Versionen</a></div>
+  <div class="wrap">TocBee · Herausgeber: Mike Danthine (<a href="https://fjellq.ch">Fjellq.ch</a>) · <a href="datenschutz.html">Datenschutz</a> · Werkzeug für die Leitung von Kundenmeetings: Vorbereitung, Timer und Protokoll · <a href="https://github.com/MikeDan1/TocBee-releases/issues/new/choose">Fehler melden oder Wunsch äussern</a> (öffentlich sichtbar, bitte ohne Kundendaten) · <a href="https://github.com/MikeDan1/TocBee-releases/milestones">Geplante Versionen</a></div>
 </footer>
 
 <script>
@@ -408,24 +408,28 @@ const ROADMAP = [
     items: ['Tour durch TocBee am Demo-Meeting beim ersten Start', 'Hebt die echten Bedienelemente hervor', 'Jederzeit über die Hilfe erneut starten'] },
   { v: '1.6.1', type: 'patch', status: 'released', title: 'Sicherer und zuverlässiger',
     items: ['Protokoll für Kunden: Vorlage «Kunde» ab Werk, Vorlage pro Meeting, Hinweis bei internen Notizen', 'Tastatur im laufenden Meeting zuverlässig', 'Sicherheit und Datenschutz verbessert (Empfehlungen des Produktrats)'] },
-  { v: '1.6.x', type: 'patch', status: 'next', title: 'Bugfixes aus dem Alltagstest',
-    items: ['Anmeldung bei SharePoint im internen Browser absichern', 'Speichern-Dialoge für Markdown, PDF und .tocbee prüfen', 'Mini-Timer über Apps im Vollbild (z. B. Teams)'] },
-  { v: '1.7.0', type: 'minor', status: 'planned', title: 'Aufgabenübersicht',
-    items: ['Alle offenen Aufgaben aus allen Protokollen auf einen Blick', 'Filtern nach Person und Fälligkeit', 'Aufgaben direkt abhaken'] },
-  { v: '1.8.0', type: 'minor', status: 'planned', title: 'Vorlagen',
-    items: ['Vorlagen für wiederkehrende Meetings wie Jour fixe oder Steering Committee', 'Neues Meeting aus einer Vorlage mit einem Klick'] },
-  { v: '1.9.0', type: 'minor', status: 'planned', title: 'Teilnehmende strukturiert',
-    items: ['Name, E-Mail und Rolle pro Person', 'Protokoll-Versand an alle Teilnehmenden vorbereiten'] },
-  { v: '2.0.0', type: 'major', status: 'planned', title: 'TocBee mit Claude (MCP-Server)',
-    items: ['Meetings samt Traktanden von Claude anlegen lassen', 'Protokolle zusammenfassen und offene Aufgaben auswerten', 'Auswertung geplante gegen tatsächliche Zeit über alle Meetings'] },
-  { v: '3.0.0', type: 'major', status: 'planned', title: 'Sync und Team',
-    items: ['Datenordner über SharePoint oder OneDrive synchronisieren', 'Gleiche Meetings auf mehreren Geräten und im Team', 'Gleichzeitige Änderungen erkennen und zusammenführen'] },
-  { v: '4.0.0', type: 'major', status: 'planned', title: 'Windows-Version',
+  { v: '2.0.0', type: 'major', status: 'released', title: 'Einfacher, sicherer, mit Folgemeetings',
+    items: ['Folgemeeting anlegen: offene Aufgaben kommen als «Pendenzen» mit, Abhaken schreibt zurück', 'Meeting aus einer Outlook-Einladung oder .ics-Datei anlegen (Titel, Zeit, Ort, Link, Namen der Teilnehmenden)', 'Kundenansicht beim Bildschirmteilen: Vorbereitung und Internes ausgeblendet', 'Im Meeting per Tastatur weiterschalten, auch beim Schreiben; Timer läuft weiter, wenn man die Ansicht verlässt', 'Aufgeräumte Oberfläche: weniger Knöpfe und Texte, Protokoll «Für Kunden | Intern», einfacher erster Start, kürzere Tour', 'Datenschutzhinweis, Update-Prüfung abschaltbar, Browser-Anmeldungen und Archiv-Meetings gesammelt löschen', 'Hilfe «TocBee mit Claude»: Meetings mit einem KI-Assistenten bearbeiten – TocBee selbst bleibt ohne KI', 'Bessere Lesbarkeit (Kontrast) und schmale Fenster'] },
+  { v: 'Pilot', type: 'idea', status: 'planned', title: 'Alltagstest mit Kolleginnen und Kollegen',
+    items: ['3–5 Personen nutzen TocBee 2.0 zwei Wochen im Alltag', 'Feedback entscheidet über die nächsten Versionen'] },
+  { v: '2.1.0', type: 'minor', status: 'planned', title: 'Wünsche aus dem Pilot',
+    items: ['Die wichtigsten Rückmeldungen aus dem Alltagstest'] },
+  { v: '3.0.0', type: 'major', status: 'planned', title: 'Windows-Version',
     items: ['TocBee für Windows mit denselben Funktionen', 'Gemeinsamer Datenordner zwischen Mac und Windows'] },
   { v: 'Ideen', type: 'idea', status: 'idea', title: 'Noch nicht eingeplant',
-    items: ['Meetings aus dem Outlook-Kalender übernehmen', 'Anbindung an Tocco und Jira', 'Protokoll als Word-Datei exportieren'] }
+    items: ['TocBee mit Claude als MCP-Server (Anleitung zum Arbeiten mit den Markdown-Dateien ab 2.0.0)', 'Anbindung an Tocco und Jira', 'Protokoll als Word-Datei exportieren'] }
 ]
 const CHANGELOG = [
+  { v: '2.0.0', type: 'major', date: '07.12.2026', items: [
+    'Folgemeeting mit Pendenzen: offene Aufgaben kommen ins nächste Meeting mit, Abhaken schreibt ins frühere zurück; Startseite mit allen offenen Pendenzen',
+    'Meeting aus einer Outlook-Einladung oder .ics-Datei anlegen – Titel, Zeit, Ort, Teams-Link, Namen der Teilnehmenden (keine E-Mail-Adressen)',
+    'Kundenansicht beim Bildschirmteilen (⇧⌘K): Vorbereitung, interne Notizen und Seitenleiste ausgeblendet; Mini-Timer beim Teilen verborgen',
+    'Im Meeting per Tastatur weiterschalten, auch beim Schreiben; Timer läuft weiter, wenn man die Ansicht verlässt; Rückgängig und Schnellerfassung von Aufgaben',
+    'Aufgeräumt: erster Start mit einem Klick, Meeting-Ansicht mit Menü «…», Protokoll «Für Kunden | Intern», Briefkopf für alle Vorlagen, Dokumente per Ziehen, kürzere Tour und Kurzanleitung',
+    'Datenschutz: Datenschutzhinweis, Update-Prüfung abschaltbar, Archiv-Meetings gesammelt löschen, Browser-Anmeldungen löschen, .tocbee ohne Unterlagen, Hilfe «TocBee mit Claude»',
+    'Sicherheit: signierte Updates, strengere Prüfung von Unterlagen und Ablage, weitere Härtung',
+    'Bessere Lesbarkeit (Kontrast) und Unterstützung schmaler Fenster'
+  ] },
   { v: '1.6.1', type: 'patch', date: '03.12.2026', items: [
     'Protokoll für Kunden sicherer: ab Werk Vorlage «Kunde», Vorlage pro Meeting gemerkt, Schloss-Hinweis und Rückfrage, wenn interne Notizen enthalten sind; Standard-Vorlage wählbar',
     'Leertaste und Pfeiltasten im laufenden Meeting auch nach einem Mausklick auf einen Knopf',
